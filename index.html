@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTEM — Скачать</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { min-height: 100vh; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); display: flex; align-items: center; justify-content: center; padding: 20px; color: #fff; }
+  .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 32px; padding: 48px 32px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.3); }
+  .logo { font-size: 80px; margin-bottom: 16px; line-height: 1; }
+  h1 { font-size: 42px; font-weight: 900; letter-spacing: -2px; margin-bottom: 8px; }
+  .version { font-size: 14px; opacity: 0.8; margin-bottom: 32px; font-weight: 600; }
+  .btn { display: block; width: 100%; padding: 18px; border-radius: 20px; background: #fff; color: #6366f1; font-size: 18px; font-weight: 800; text-decoration: none; margin-bottom: 16px; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn:active { transform: scale(0.96); }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); font-size: 15px; padding: 14px; }
+  .changelog { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); text-align: left; }
+  .changelog h2 { font-size: 14px; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .changelog p { font-size: 14px; line-height: 1.6; opacity: 0.9; white-space: pre-line; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">💬</div>
+    <h1>ARTEM</h1>
+    <div class="version" id="version">Загрузка версии...</div>
+    
+    <a id="download-btn" class="btn" href="#" target="_blank">⬇️ Скачать APK</a>
+    
+    <a class="btn btn-outline" href="https://github.com/maks630047-maker/Artem-app/releases" target="_blank">📋 Все версии</a>
+    
+    <div class="changelog">
+      <h2>Что нового</h2>
+      <p id="changelog">Загрузка...</p>
+    </div>
+  </div>
+
+<script>
+const REPO = 'maks630047-maker/Artem-app';
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById('version').textContent = 'Версия ' + (data.tag_name || '1.0');
+    document.getElementById('changelog').textContent = data.body || 'Обновление';
+    const apk = data.assets.find(a => a.name.endsWith('.apk'));
+    if (apk) {
+      document.getElementById('download-btn').href = apk.browser_download_url;
+      document.getElementById('download-btn').textContent = '⬇️ Скачать APK (' + (apk.size / 1024 / 1024).toFixed(1) + ' МБ)';
+    }
+  })
+  .catch(() => {
+    document.getElementById('version').textContent = 'ARTEM';
+    document.getElementById('changelog').textContent = 'Нажми «Скачать», чтобы установить приложение.';
+    document.getElementById('download-btn').href = `https://github.com/${REPO}/releases/latest`;
+  });
+</script>
+</body>
+</html>
